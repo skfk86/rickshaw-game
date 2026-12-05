@@ -144,6 +144,17 @@ const sfx={coin:()=>tone(880,.1,'square',.06,400),fare:()=>{tone(660,.1);setTime
   jump:()=>tone(300,.25,'triangle',.1,300),lane:()=>tone(200,.05,'sine',.05),
   crash:()=>{tone(150,.4,'sawtooth',.15,-120);setTimeout(()=>tone(90,.4,'square',.1),120)},horn:()=>{tone(520,.12,'square',.07);setTimeout(()=>tone(520,.12,'square',.07),160)}};
 
+// ---------- music ----------
+const AUD={};for(const k of['music1','music2','win','start']){try{const a=new Audio('audio/'+k+'.mp3');a.preload='auto';AUD[k]=a;}catch(e){}}
+if(AUD.music1){AUD.music1.loop=true;AUD.music1.volume=.35;}if(AUD.music2){AUD.music2.loop=true;AUD.music2.volume=.35;}
+if(AUD.win)AUD.win.volume=.8;if(AUD.start)AUD.start.volume=.6;
+let curMusic=null,runCount=0;
+function playMusic(){stopMusic();if(!soundOn)return;curMusic=AUD[runCount++%2?'music2':'music1'];if(curMusic){try{curMusic.currentTime=0;const p=curMusic.play();if(p)p.catch(()=>{});}catch(e){}}}
+function pauseMusic(){if(curMusic)try{curMusic.pause()}catch(e){}}
+function resumeMusic(){if(curMusic&&soundOn)try{const p=curMusic.play();if(p)p.catch(()=>{})}catch(e){}}
+function stopMusic(){pauseMusic();curMusic=null;}
+function playSfx(k){if(!soundOn||!AUD[k])return;try{const a=AUD[k];a.currentTime=0;const p=a.play();if(p)p.catch(()=>{});}catch(e){}}
+
 // ---------- canvas ----------
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 let W=360,H=640,DPR=1,scale=1,HY=240,BY=520;
@@ -454,22 +465,22 @@ const $=id=>document.getElementById(id);
 const hud=$('hud'),hScore=$('hScore'),hCoins=$('hCoins');
 function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('show',s.id===id);}
 function refreshMenu(){$('mBest').innerHTML=(best?`${icon('trophy')} أعلى نتيجة: ${best} • `:'')+`${icon('coin')} ${bank}`;$('soundBtn').innerHTML=icon(soundOn?'sound':'mute');}
-function start(){if(!S.get('tut',false)){show('tut');return;}newGame();state='play';show('');hud.style.display='flex';sfx.horn();}
+function start(){if(!S.get('tut',false)){show('tut');return;}newGame();state='play';show('');hud.style.display='flex';sfx.horn();playSfx('start');playMusic();}
 function gameOver(){
-  state='over';hud.style.display='none';
+  state='over';hud.style.display='none';stopMusic();
   const sc=Math.floor(G.dist)+G.fares*10; const rec=sc>best;
   if(rec){best=sc;S.set('best',best);} bank+=G.coins;S.set('bank',bank);
   $('oMsg').textContent=CRASH_MSGS[Math.floor(Math.random()*CRASH_MSGS.length)];
   $('oScore').textContent=sc;
   $('oInfo').innerHTML=(rec?icon('trophy')+' رقم قياسي جديد!<br>':'')+`الركاب: ${G.fares} • القروش: +${G.coins} • الرصيد: ${bank}`;
-  G.final=sc; $('oMissions').innerHTML=updateMissions(G,sc); show('over');
+  G.final=sc; const mm=updateMissions(G,sc); $('oMissions').innerHTML=mm; if(rec||mm)playSfx('win'); show('over');
 }
-function pause(){if(state!=='play')return;state='paused';show('paused');}
+function pause(){if(state!=='play')return;state='paused';show('paused');pauseMusic();}
 $('playBtn').onclick=start;$('againBtn').onclick=start;
-$('homeBtn').onclick=()=>{state='menu';newGame();refreshMenu();show('menu');};
+$('homeBtn').onclick=()=>{stopMusic();state='menu';newGame();refreshMenu();show('menu');};
 $('quitBtn').onclick=$('homeBtn').onclick;
-$('pauseBtn').onclick=pause;$('resumeBtn').onclick=()=>{state='play';show('');last=performance.now();};
-$('soundBtn').onclick=()=>{soundOn=!soundOn;S.set('sound',soundOn);refreshMenu();};
+$('pauseBtn').onclick=pause;$('resumeBtn').onclick=()=>{state='play';show('');last=performance.now();resumeMusic();};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;S.set('sound',soundOn);if(!soundOn)stopMusic();refreshMenu();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 
 function renderGarage(){
@@ -535,7 +546,7 @@ function checkDaily(){const d=today(),last=S.get('lastDay',null);if(last===d)ret
   $('dStreak').innerHTML=(streak>1?icon('fire')+' ':'')+streak>1?`${streak} أيام ورا بعض، ما تقطع!`:'تعال كل يوم والهدية تكبر';
   $('dDays').innerHTML=[20,30,50,70,100,150,300].map((a,i)=>`<div class="day${i<streak-1?' done':''}${i===streak-1?' today':''}">يوم ${i+1}<br>${a}</div>`).join('');
   $('dAmount').innerHTML=icon('coin')+' '+amount;
-  $('dClaim').onclick=()=>{bank+=amount;S.set('bank',bank);S.set('lastDay',d);S.set('streak',streak);sfx.fare();refreshMenu();show('menu');};
+  $('dClaim').onclick=()=>{bank+=amount;S.set('bank',bank);S.set('lastDay',d);S.set('streak',streak);playSfx('win');refreshMenu();show('menu');};
   show('daily');}
 
 paintIcons();newGame();refreshMenu();checkDaily();
