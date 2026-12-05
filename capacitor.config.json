@@ -1,0 +1,8 @@
+{
+  "appId": "com.mobarmij.rickshaw",
+  "appName": "ركشة",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f08a00"
+  }
+}
