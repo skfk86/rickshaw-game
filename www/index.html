@@ -33,6 +33,10 @@ h1{font-size:64px;color:#ffcc00;text-shadow:0 5px 0 #b35c00,0 8px 20px #000;line
 .day{background:#2a2a2a;border-radius:10px;padding:8px 2px;font-size:12px}.day.done{background:#2e7d32}.day.today{background:#ffcc00;color:#3a2200;font-weight:900}
 .mis{background:#2a2a2a;border-radius:14px;padding:12px;text-align:right}.mis .bar{height:8px;background:#444;border-radius:4px;margin-top:8px;overflow:hidden}.mis .bar i{display:block;height:100%;background:#ffcc00}
 .mis.ok{background:#1f4d22}
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .15em}.ic svg{width:100%;height:100%;display:block}
+.tcard .ic{width:44px;height:44px;color:#ffcc00;margin-bottom:4px}
+h1 .ic{width:.8em;height:.8em;vertical-align:-.08em}
+#pauseBtn{display:flex;align-items:center;justify-content:center}#pauseBtn .ic{margin:0;width:20px;height:20px}
 .hint{font-size:14px;color:#bbb;line-height:1.8}
 </style>
 </head>
@@ -41,33 +45,33 @@ h1{font-size:64px;color:#ffcc00;text-shadow:0 5px 0 #b35c00,0 8px 20px #000;line
 
 <div class="hud" id="hud" style="display:none">
   <span class="pill" id="hScore">0</span>
-  <span class="pill" id="hCoins">💰 0</span>
-  <button id="pauseBtn">⏸</button>
+  <span class="pill" id="hCoins"><i class="ic" data-i="coin"></i> 0</span>
+  <button id="pauseBtn"><i class="ic" data-i="pause"></i></button>
 </div>
 
 <div class="screen show" id="menu">
   <h1>ركشة</h1>
   <div class="sub">سوق في شوارع الخرطوم… واتفادى الحُفر يا زول!</div>
   <div class="sub" id="mBest"></div>
-  <button class="btn" id="playBtn">يلا نسوق 🛺</button>
+  <button class="btn" id="playBtn">يلا نسوق <i class="ic" data-i="wheel"></i></button>
   <div class="row">
-    <button class="btn sec" id="garageBtn">الكراج</button>
-    <button class="btn sec" id="missionsBtn">المهام 🎯</button>
-    <button class="btn sec" id="soundBtn">🔊</button>
+    <button class="btn sec" id="garageBtn"><i class="ic" data-i="garage"></i> الكراج</button>
+    <button class="btn sec" id="missionsBtn"><i class="ic" data-i="target"></i> المهام</button>
+    <button class="btn sec" id="soundBtn"><i class="ic" data-i="sound"></i></button>
   </div>
   <div class="hint">اسحب يمين/شمال لتغيير المسار • اسحب فوق للقفز فوق الحفرة<br>شيل الركاب واجمع القروش</div>
 </div>
 
 <div class="screen" id="tut">
   <h1 style="font-size:40px">كيف تلعب؟</h1>
-  <div class="tcard">👈 👉<b>اسحب يمين أو شمال</b>عشان تغيّر المسار وتتفادى الكارو والحافلات</div>
-  <div class="tcard">👆<b>اسحب لفوق</b>عشان تقفز فوق الحفرة</div>
-  <div class="tcard">🙋🏾‍♂️<b>شيل الركاب</b>كل راكب = 10 جنيه، واجمع القروش في الطريق</div>
-  <button class="btn" id="tutBtn">فهمت، يلا! 🛺</button>
+  <div class="tcard"><i class="ic" data-i="swipe"></i><b>اسحب يمين أو شمال</b>عشان تغيّر المسار وتتفادى الكارو والحافلات</div>
+  <div class="tcard"><i class="ic" data-i="up"></i><b>اسحب لفوق</b>عشان تقفز فوق الحفرة</div>
+  <div class="tcard"><i class="ic" data-i="person"></i><b>شيل الركاب</b>كل راكب = 10 جنيه، واجمع القروش في الطريق</div>
+  <button class="btn" id="tutBtn">فهمت، يلا! <i class="ic" data-i="wheel"></i></button>
 </div>
 
 <div class="screen" id="daily">
-  <h1 style="font-size:40px">هدية اليوم 🎁</h1>
+  <h1 style="font-size:40px">هدية اليوم <i class="ic" data-i="gift"></i></h1>
   <div class="sub" id="dStreak"></div>
   <div class="days" id="dDays"></div>
   <div class="big" id="dAmount"></div>
@@ -75,7 +79,7 @@ h1{font-size:64px;color:#ffcc00;text-shadow:0 5px 0 #b35c00,0 8px 20px #000;line
 </div>
 
 <div class="screen" id="missions">
-  <h1 style="font-size:40px">مهام اليوم 🎯</h1>
+  <h1 style="font-size:40px">مهام اليوم <i class="ic" data-i="target"></i></h1>
   <div id="mList" style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px"></div>
   <div class="hint">المهام تتجدد كل يوم</div>
   <button class="btn sec" id="mBack">رجوع</button>
@@ -87,10 +91,10 @@ h1{font-size:64px;color:#ffcc00;text-shadow:0 5px 0 #b35c00,0 8px 20px #000;line
   <div class="sub">النتيجة</div>
   <div class="big" id="oScore">0</div>
   <div class="sub" id="oInfo"></div>
-  <button class="btn" id="againBtn">تاني 🔁</button>
+  <button class="btn" id="againBtn">تاني <i class="ic" data-i="retry"></i></button>
   <div class="row">
-    <button class="btn sec" id="shareBtn">شارك نتيجتك 📤</button>
-    <button class="btn sec" id="homeBtn">الرئيسية</button>
+    <button class="btn sec" id="shareBtn"><i class="ic" data-i="share"></i> شارك نتيجتك</button>
+    <button class="btn sec" id="homeBtn"><i class="ic" data-i="home"></i> الرئيسية</button>
   </div>
 </div>
 
@@ -102,12 +106,15 @@ h1{font-size:64px;color:#ffcc00;text-shadow:0 5px 0 #b35c00,0 8px 20px #000;line
 </div>
 
 <div class="screen" id="paused">
-  <h1 style="font-size:44px">استراحة ☕</h1>
+  <h1 style="font-size:44px">استراحة <i class="ic" data-i="cup"></i></h1>
   <button class="btn" id="resumeBtn">كمّل</button>
-  <button class="btn sec" id="quitBtn">الرئيسية</button>
+  <button class="btn sec" id="quitBtn"><i class="ic" data-i="home"></i> الرئيسية</button>
 </div>
 
 <script>
+const ICONS={"coin": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10.5\" fill=\"#a66f00\"/><circle cx=\"12\" cy=\"11.3\" r=\"10\" fill=\"#ffc400\"/><path d=\"M5 8a8 8 0 0 1 6-5\" stroke=\"#fff2a8\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"11.3\" r=\"6.6\" fill=\"none\" stroke=\"#b07a00\" stroke-width=\"1.4\"/><path d=\"M10 8.5h4M12 8.5v5.6M9.6 14.1h4.8\" stroke=\"#8a5a00\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>", "pause": "<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1.2\" fill=\"currentColor\"/></svg>", "sound": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9.5h3.5L12 5.5v13l-4.5-4H4z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/></svg>", "mute": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9.5h3.5L12 5.5v13l-4.5-4H4z\" fill=\"currentColor\"/><path d=\"M16 9.5l5 5M21 9.5l-5 5\"/></svg>", "wheel": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M3.5 10.5c5-1.5 12-1.5 17 0M12 14.2V21\"/></svg>", "target": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\"/></svg>", "garage": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10l9-6 9 6v10H3z\"/><path d=\"M7 20v-7h10v7M7 16h10\"/></svg>", "retry": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12a8 8 0 1 1-2.4-5.7\"/><path d=\"M20 4v5h-5\"/></svg>", "share": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5.5\" r=\"2.6\"/><circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"18\" cy=\"18.5\" r=\"2.6\"/><path d=\"M8.3 10.8l7.4-4M8.3 13.2l7.4 4\"/></svg>", "home": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5.5 9.5V20h13V9.5M10 20v-5h4v5\"/></svg>", "trophy": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 4h10v5a5 5 0 0 1-10 0z\" fill=\"#ffc400\"/><path d=\"M7 6H4.5a3 3 0 0 0 3 4.5M17 6h2.5a3 3 0 0 1-3 4.5\" fill=\"none\" stroke=\"#ffc400\" stroke-width=\"2\"/><path d=\"M10.5 14h3v3h-3z\" fill=\"#e0a800\"/><rect x=\"7.5\" y=\"17\" width=\"9\" height=\"3\" rx=\"1\" fill=\"#b07a00\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#2e9e44\"/><path d=\"M7.5 12.5l3 3 6-6.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "gift": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"10\" width=\"17\" height=\"11\" rx=\"1.5\" fill=\"#e53935\"/><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"4.5\" rx=\"1.2\" fill=\"#ef5350\"/><rect x=\"10.6\" y=\"7\" width=\"2.8\" height=\"14\" fill=\"#ffc400\"/><path d=\"M12 7c-1-3-5-4-5.5-1.5S10 7 12 7zM12 7c1-3 5-4 5.5-1.5S14 7 12 7z\" fill=\"#ffc400\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4.5 2-7 2 1 3 3 3 5 1.5-2 1-6 1-10z\" fill=\"#ff6d00\"/><path d=\"M12 12c.6 2 3 3 3 5.5a3 3 0 0 1-6 0c0-1.6 1-2.3 1.4-3.5.8.6 1.3 1.4 1.3 2.4.5-1.3.4-3 .3-4.4z\" fill=\"#ffd54a\"/></svg>", "cup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5c-.6 1 .6 2-.2 3.3M12 2.5c-.6 1 .6 2-.2 3.3\"/></svg>", "swipe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 7L3 12l5 5M16 7l5 5-5 5M3 12h18\"/></svg>", "up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10l5-5 5 5M12 5v14\"/><path d=\"M5 21h14\"/></svg>", "person": "<svg viewBox=\"0 0 24 24\"><ellipse cx=\"11\" cy=\"4.8\" rx=\"3.4\" ry=\"2.2\" fill=\"#fff\"/><circle cx=\"11\" cy=\"7\" r=\"2.6\" fill=\"#7b4a22\"/><path d=\"M7.5 10.5h7l1.5 12h-10z\" fill=\"#fff\"/><path d=\"M14.3 11.2l3.6-5.2\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"18.6\" cy=\"5\" r=\"1.4\" fill=\"#7b4a22\"/></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/></svg>"};
+const icon=n=>`<i class="ic">${ICONS[n]}</i>`;
+function paintIcons(root=document){root.querySelectorAll('i[data-i]').forEach(e=>{e.innerHTML=ICONS[e.dataset.i];e.removeAttribute('data-i');});}
 (()=>{
 // ---------- storage (safe) ----------
 const S={get(k,d){try{const v=localStorage.getItem('rk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -123,7 +130,7 @@ const SKINS=[
 ];
 let owned=S.get('owned',['green']), skinId=S.get('skin','green'), bank=S.get('bank',0), best=S.get('best',0), soundOn=S.get('sound',true);
 
-const CRASH_MSGS=['يا زول ده شنو؟! 😂','الحفرة دي من زمن نميري!','الحمار ما غلطان يا خوي','الركاب نزلوا بدون ما يدفعوا 😅','عربيتك دي داير ليها ورشة','ما كنت شايف ولا شنو؟','الشارع ده ما عندو وجيع','حاسب يا أخوي حاسب!'];
+const CRASH_MSGS=['يا زول ده شنو؟!','الحفرة دي من زمن نميري!','الحمار ما غلطان يا خوي','الركاب نزلوا بدون ما يدفعوا','عربيتك دي داير ليها ورشة','ما كنت شايف ولا شنو؟','الشارع ده ما عندو وجيع','حاسب يا أخوي حاسب!'];
 
 // ---------- audio ----------
 let ac=null;
@@ -193,7 +200,7 @@ function rickshawSpriteDrawn(sk){return sprite('rk_'+sk.id,240,260,(g,w,h)=>{
   g.fillStyle=sk.id==='bride'?'#ff4f9a':'#ffcc00';for(let x=22;x<220;x+=12){g.beginPath();g.moveTo(x,50);g.lineTo(x+6,62);g.lineTo(x+12,50);g.fill();}
   // highlight
   g.fillStyle='#ffffff33';rrp(g,30,10,180,10,5);g.fill();
-  if(sk.id==='bride'){g.fillStyle='#fff';g.font='bold 18px Tahoma';g.fillText('💐 عرس 💐',120,150);}
+  if(sk.id==='bride'){g.fillStyle='#fff';g.font='bold 18px Tahoma';g.fillText('عرس',120,150);}
 });}
 
 const SP={
@@ -335,14 +342,14 @@ function update(dt){
     if(e.z<40&&e.z+e.len>-30){
       const ey=P(e.z);
       if(e.type==='coin'){e.hit=true;G.coins++;sfx.coin();burst(W/2+lx(e.lane)*ey.s,ey.y-20,'#ffd700',6);}
-      else if(e.type==='pass'){e.hit=true;G.fares++;G.coins+=10;sfx.fare();popText(W/2+G.wx,BY-120,'+10 أجرة 💵','#7CFC00');}
+      else if(e.type==='pass'){e.hit=true;G.fares++;G.coins+=10;sfx.fare();popText(W/2+G.wx,BY-120,'+10 جنيه أجرة','#7CFC00');}
       else if(e.type==='hole'){if(!air)return crash();}
       else return crash();
     }
   }
   G.ents=G.ents.filter(e=>e.z>-FOC+40&&!(e.hit&&(e.type==='coin'||e.type==='pass')));
   stepFx(dt);
-  hScore.textContent=Math.floor(G.dist);hCoins.textContent='💰 '+G.coins;
+  hScore.textContent=Math.floor(G.dist);hCoins.lastChild.nodeValue=' '+G.coins;
 }
 function stepFx(dt){for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;p.l-=dt}G.parts=G.parts.filter(p=>p.l>0);
   for(const t of G.texts){t.y-=50*dt;t.l-=dt}G.texts=G.texts.filter(t=>t.l>0);if(G.shake>0)G.shake-=dt;}
@@ -446,7 +453,7 @@ addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e
 const $=id=>document.getElementById(id);
 const hud=$('hud'),hScore=$('hScore'),hCoins=$('hCoins');
 function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('show',s.id===id);}
-function refreshMenu(){$('mBest').textContent=best?`أعلى نتيجة: ${best} • 💰 ${bank}`:`💰 ${bank}`;$('soundBtn').textContent=soundOn?'🔊':'🔇';}
+function refreshMenu(){$('mBest').innerHTML=(best?`${icon('trophy')} أعلى نتيجة: ${best} • `:'')+`${icon('coin')} ${bank}`;$('soundBtn').innerHTML=icon(soundOn?'sound':'mute');}
 function start(){if(!S.get('tut',false)){show('tut');return;}newGame();state='play';show('');hud.style.display='flex';sfx.horn();}
 function gameOver(){
   state='over';hud.style.display='none';
@@ -454,7 +461,7 @@ function gameOver(){
   if(rec){best=sc;S.set('best',best);} bank+=G.coins;S.set('bank',bank);
   $('oMsg').textContent=CRASH_MSGS[Math.floor(Math.random()*CRASH_MSGS.length)];
   $('oScore').textContent=sc;
-  $('oInfo').innerHTML=(rec?'🏆 رقم قياسي جديد!<br>':'')+`الركاب: ${G.fares} • القروش: +${G.coins} • الرصيد: ${bank}`;
+  $('oInfo').innerHTML=(rec?icon('trophy')+' رقم قياسي جديد!<br>':'')+`الركاب: ${G.fares} • القروش: +${G.coins} • الرصيد: ${bank}`;
   G.final=sc; $('oMissions').innerHTML=updateMissions(G,sc); show('over');
 }
 function pause(){if(state!=='play')return;state='paused';show('paused');}
@@ -466,10 +473,10 @@ $('soundBtn').onclick=()=>{soundOn=!soundOn;S.set('sound',soundOn);refreshMenu()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 
 function renderGarage(){
-  $('gCoins').textContent='💰 '+bank; const box=$('skins');box.innerHTML='';
+  $('gCoins').innerHTML=icon('coin')+' '+bank; const box=$('skins');box.innerHTML='';
   for(const s of SKINS){const has=owned.includes(s.id);const b=document.createElement('button');
     b.className='skin'+(s.id===skinId?' sel':'')+(has?'':' locked');
-    b.innerHTML=`<div class="sw" style="background:linear-gradient(${s.roof} 50%,${s.body} 50%)"></div>${s.name}<br>${has?(s.id===skinId?'✔ مختارة':'اختار'):'💰 '+s.cost}`;
+    b.innerHTML=`<div class="sw" style="background:linear-gradient(${s.roof} 50%,${s.body} 50%)"></div>${s.name}<br>${has?(s.id===skinId?icon('check')+' مختارة':'اختار'):icon('lock')+' '+icon('coin')+' '+s.cost}`;
     b.onclick=()=>{ if(has){skinId=s.id;S.set('skin',skinId);}
       else if(bank>=s.cost){bank-=s.cost;owned.push(s.id);skinId=s.id;S.set('bank',bank);S.set('owned',owned);S.set('skin',skinId);sfx.fare();}
       else{tone(120,.2);} renderGarage();};
@@ -482,10 +489,10 @@ $('gBack').onclick=()=>{refreshMenu();show('menu');};
 $('shareBtn').onclick=async()=>{
   const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#3a2a12');g.addColorStop(1,'#111');x.fillStyle=g;x.fillRect(0,0,1080,1080);
-  x.textAlign='center';x.direction='rtl';x.fillStyle='#ffcc00';x.font='900 170px Tahoma,sans-serif';x.fillText('ركشة 🛺',540,280);
-  x.fillStyle='#fff';x.font='bold 60px Tahoma,sans-serif';x.fillText('سجّلت في شوارع الخرطوم',540,450);
-  x.fillStyle='#ffcc00';x.font='900 220px Tahoma,sans-serif';x.fillText(String(G.final||0),540,700);
-  x.fillStyle='#ffe7a3';x.font='bold 56px Tahoma,sans-serif';x.fillText('قدرت تغلبني؟ 😏',540,880);
+  x.textAlign='center';x.direction='rtl';x.fillStyle='#ffcc00';x.font='900 170px Tahoma,sans-serif';x.fillText('ركشة',540,250);if(RK_IMG.naturalWidth){const h=200,w=h*RK_IMG.naturalWidth/RK_IMG.naturalHeight;x.drawImage(RK_IMG,540-w/2,800,w,h);}
+  x.fillStyle='#fff';x.font='bold 60px Tahoma,sans-serif';x.fillText('سجّلت في شوارع الخرطوم',540,390);
+  x.fillStyle='#ffcc00';x.font='900 220px Tahoma,sans-serif';x.fillText(String(G.final||0),540,640);
+  x.fillStyle='#ffe7a3';x.font='bold 56px Tahoma,sans-serif';x.fillText('قدرت تغلبني؟',540,760);
   const text=`سجّلت ${G.final} في لعبة ركشة 🛺 قدرت تغلبني؟`;
   try{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'rickshaw-score.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return;}
@@ -514,10 +521,10 @@ function dailyMissions(){const d=today();let m=S.get('mis',null);
 function updateMissions(g,score){const m=dailyMissions();const vals={fares:g.fares,coins:g.coins,score,jumps:g.jumps||0,runs:1};let out=[];
   for(const x of m.list){if(x.done)continue;const p=POOL.find(q=>q.id===x.id);
     x.prog=p.sum?x.prog+vals[p.k]:Math.max(x.prog,vals[p.k]);
-    if(x.prog>=x.target){x.done=true;bank+=x.reward;out.push(`✅ ${p.t(x.target)} +${x.reward} 💰`);}}
+    if(x.prog>=x.target){x.done=true;bank+=x.reward;out.push(`${icon('check')} ${p.t(x.target)} +${x.reward} ${icon('coin')}`);}}
   S.set('mis',m);S.set('bank',bank);return out.join('<br>');}
 function renderMissions(){const m=dailyMissions();$('mList').innerHTML=m.list.map(x=>{const p=POOL.find(q=>q.id===x.id);const pc=Math.min(100,x.prog/x.target*100);
-  return `<div class="mis${x.done?' ok':''}">${x.done?'✅ ':''}${p.t(x.target)}<span style="float:left">💰 ${x.reward}</span><div class="bar"><i style="width:${pc}%"></i></div><div style="font-size:12px;color:#aaa;margin-top:4px">${Math.min(x.prog,x.target)} / ${x.target}</div></div>`;}).join('');}
+  return `<div class="mis${x.done?' ok':''}">${x.done?icon('check')+' ':''}${p.t(x.target)}<span style="float:left">${icon('coin')} ${x.reward}</span><div class="bar"><i style="width:${pc}%"></i></div><div style="font-size:12px;color:#aaa;margin-top:4px">${Math.min(x.prog,x.target)} / ${x.target}</div></div>`;}).join('');}
 $('missionsBtn').onclick=()=>{renderMissions();show('missions');};
 $('mBack').onclick=()=>{refreshMenu();show('menu');};
 $('tutBtn').onclick=()=>{S.set('tut',true);start();};
@@ -525,13 +532,13 @@ $('tutBtn').onclick=()=>{S.set('tut',true);start();};
 function checkDaily(){const d=today(),last=S.get('lastDay',null);if(last===d)return;
   let streak=S.get('streak',0);streak=(last&&dayNum(d)-dayNum(last)===1)?streak+1:1;if(streak>7)streak=1;
   const amount=[20,30,50,70,100,150,300][streak-1];
-  $('dStreak').textContent=streak>1?`${streak} أيام ورا بعض 🔥 ما تقطع!`:'تعال كل يوم والهدية تكبر';
+  $('dStreak').innerHTML=(streak>1?icon('fire')+' ':'')+streak>1?`${streak} أيام ورا بعض، ما تقطع!`:'تعال كل يوم والهدية تكبر';
   $('dDays').innerHTML=[20,30,50,70,100,150,300].map((a,i)=>`<div class="day${i<streak-1?' done':''}${i===streak-1?' today':''}">يوم ${i+1}<br>${a}</div>`).join('');
-  $('dAmount').textContent='💰 '+amount;
+  $('dAmount').innerHTML=icon('coin')+' '+amount;
   $('dClaim').onclick=()=>{bank+=amount;S.set('bank',bank);S.set('lastDay',d);S.set('streak',streak);sfx.fare();refreshMenu();show('menu');};
   show('daily');}
 
-newGame();refreshMenu();checkDaily();
+paintIcons();newGame();refreshMenu();checkDaily();
 })();
 </script>
 </body>
